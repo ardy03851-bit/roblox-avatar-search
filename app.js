@@ -1,4 +1,4 @@
-import { mountViewer } from "./viewer.js?v=4";
+import { mountViewer } from "./viewer.js?v=6";
 
 // roproxy mirrors Roblox's public web APIs with CORS enabled for static pages.
 const API = (s) => `https://${s}.roproxy.com`;
@@ -86,8 +86,12 @@ async function openUser(u, img) {
     ${d.description ? `<div><h4>About</h4><p class="about">${esc(d.description)}</p></div>` : ""}
     ${items.length ? `<div><h4>Wearing</h4><div class="chips">${items.map((n) => `<span class="chip">${esc(n)}</span>`).join("")}</div></div>` : ""}`;
   const cp = $("copy"); if (cp) cp.onclick = () => { navigator.clipboard?.writeText(String(id)); cp.textContent = "Copied"; };
-  if (viewer) viewer.load(av);
-  $("hint").textContent = "Drag to rotate, scroll to zoom";
+  const hint = $("hint");
+  if (viewer && av) {
+    hint.textContent = "Building 3D avatar...";
+    const st = await viewer.load(av, (d, t) => (hint.textContent = `Loading avatar items ${Math.min(d, t)}/${t}...`));
+    if (st) hint.textContent = st.ok < st.total ? `Drag to rotate. ${st.ok} of ${st.total} items could be loaded (the rest are restricted by Roblox).` : "Drag to rotate, scroll to zoom";
+  } else hint.textContent = "Avatar data unavailable";
 }
 
 function setView(v) {
