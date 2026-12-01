@@ -3,21 +3,65 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Roblox Avatar Search</title>
+<title>Avatar Lookup</title>
 <link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
 </head>
 <body>
+<div class="bg"><i class="orb o1"></i><i class="orb o2"></i><i class="orb o3"></i></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <radialGradient id="gBlue" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#bfe0ff"/><stop offset=".45" stop-color="#5b8cff"/><stop offset="1" stop-color="#2a2f8f"/></radialGradient>
+    <radialGradient id="gViolet" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#e6d4ff"/><stop offset=".45" stop-color="#9a6bff"/><stop offset="1" stop-color="#43228f"/></radialGradient>
+    <radialGradient id="gTeal" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#c9fff3"/><stop offset=".45" stop-color="#2fd4b8"/><stop offset="1" stop-color="#0b5a63"/></radialGradient>
+    <radialGradient id="gRose" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#ffd6e6"/><stop offset=".45" stop-color="#ff6fa3"/><stop offset="1" stop-color="#8a1f55"/></radialGradient>
+    <radialGradient id="gAmber" cx="30%" cy="25%" r="85%"><stop offset="0" stop-color="#fff0c4"/><stop offset=".45" stop-color="#ffb347"/><stop offset="1" stop-color="#8a4a0b"/></radialGradient>
+    <linearGradient id="gShine" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="2.5" flood-color="#000" flood-opacity=".45"/></filter>
+  </defs>
+  <!-- 3D style icon symbols -->
+  <symbol id="i-search" viewBox="0 0 48 48"><g filter="url(#soft)"><rect x="29" y="30" width="7" height="17" rx="3.5" transform="rotate(-45 32.5 38.5)" fill="url(#gViolet)"/><circle cx="20" cy="20" r="14" fill="url(#gBlue)"/><circle cx="20" cy="20" r="9.5" fill="#0d1230" fill-opacity=".55"/><ellipse cx="15" cy="12" rx="8" ry="4.5" fill="url(#gShine)" transform="rotate(-25 15 12)"/></g></symbol>
+  <symbol id="i-user" viewBox="0 0 48 48"><g filter="url(#soft)"><path d="M6 44c0-11 8-17 18-17s18 6 18 17z" fill="url(#gViolet)"/><circle cx="24" cy="14" r="10" fill="url(#gBlue)"/><ellipse cx="20" cy="9.5" rx="5.5" ry="3" fill="url(#gShine)" transform="rotate(-25 20 10)"/></g></symbol>
+  <symbol id="i-cube" viewBox="0 0 48 48"><g filter="url(#soft)"><path d="M24 4 41 13v20L24 44 7 33V13z" fill="url(#gTeal)"/><path d="M24 4 41 13 24 22 7 13z" fill="#fff" fill-opacity=".35"/><path d="M24 22v22L7 33V13z" fill="#000" fill-opacity=".22"/></g></symbol>
+  <symbol id="i-cal" viewBox="0 0 48 48"><g filter="url(#soft)"><rect x="5" y="9" width="38" height="35" rx="9" fill="url(#gAmber)"/><rect x="5" y="9" width="38" height="12" rx="6" fill="url(#gRose)"/><rect x="13" y="3" width="5" height="11" rx="2.5" fill="#fff" fill-opacity=".85"/><rect x="30" y="3" width="5" height="11" rx="2.5" fill="#fff" fill-opacity=".85"/><rect x="12" y="27" width="8" height="7" rx="2" fill="#fff" fill-opacity=".7"/><rect x="25" y="27" width="8" height="7" rx="2" fill="#fff" fill-opacity=".45"/></g></symbol>
+  <symbol id="i-friends" viewBox="0 0 48 48"><g filter="url(#soft)"><circle cx="31" cy="16" r="8" fill="url(#gRose)"/><path d="M19 42c0-8 5-12 12-12s12 4 12 12z" fill="url(#gRose)"/><circle cx="16" cy="18" r="9" fill="url(#gBlue)"/><path d="M2 44c0-9 6-14 14-14s14 5 14 14z" fill="url(#gBlue)"/><ellipse cx="12.5" cy="13.5" rx="5" ry="3" fill="url(#gShine)" transform="rotate(-25 12 13)"/></g></symbol>
+  <symbol id="i-heart" viewBox="0 0 48 48"><g filter="url(#soft)"><path d="M24 43C6 31 3 20 3 15 3 9 8 5 13.5 5 18 5 22 8 24 12c2-4 6-7 10.5-7C40 5 45 9 45 15c0 5-3 16-21 28z" fill="url(#gRose)"/><ellipse cx="14" cy="13" rx="7" ry="4" fill="url(#gShine)" transform="rotate(-30 14 13)"/></g></symbol>
+  <symbol id="i-follow" viewBox="0 0 48 48"><g filter="url(#soft)"><circle cx="24" cy="24" r="20" fill="url(#gTeal)"/><path d="M14 24h17m-6-8 8 8-8 8" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="17" cy="11" rx="9" ry="4.5" fill="url(#gShine)" transform="rotate(-20 17 11)"/></g></symbol>
+  <symbol id="i-id" viewBox="0 0 48 48"><g filter="url(#soft)"><rect x="3" y="9" width="42" height="30" rx="8" fill="url(#gViolet)"/><circle cx="16" cy="22" r="5" fill="#fff" fill-opacity=".85"/><path d="M8 33c0-5 4-7 8-7s8 2 8 7z" fill="#fff" fill-opacity=".85"/><rect x="28" y="19" width="12" height="3.5" rx="1.75" fill="#fff" fill-opacity=".8"/><rect x="28" y="26" width="9" height="3.5" rx="1.75" fill="#fff" fill-opacity=".5"/><rect x="3" y="9" width="42" height="12" rx="6" fill="url(#gShine)" opacity=".5"/></g></symbol>
+  <symbol id="i-shirt" viewBox="0 0 48 48"><g filter="url(#soft)"><path d="M17 5 4 12l5 11 6-3v23h18V20l6 3 5-11-13-7c-1 4-4 6-7 6s-6-2-7-6z" fill="url(#gAmber)"/><path d="M17 5 4 12l5 11 6-3" fill="#fff" fill-opacity=".25"/></g></symbol>
+  <symbol id="i-check" viewBox="0 0 48 48"><g><circle cx="24" cy="24" r="21" fill="url(#gBlue)"/><path d="m14 25 7 7 14-15" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+</svg>
+
 <main>
-  <h1>Roblox Avatar Search</h1>
-  <p class="sub">Type a username to see their avatar.</p>
-  <form id="form">
-    <input id="q" type="text" placeholder="Enter a Roblox username" autocomplete="off" required>
+  <form id="form" class="glass search">
+    <svg class="ico"><use href="#i-search"/></svg>
+    <input id="q" type="text" placeholder="Search a username" autocomplete="off" spellcheck="false" required>
     <button type="submit">Search</button>
   </form>
   <div id="status" role="status"></div>
-  <div id="results"></div>
+  <section id="results"></section>
 </main>
-<footer>Not affiliated with Roblox. Data via public Roblox web APIs.</footer>
-<script src="app.js"></script>
+
+<div id="overlay" class="overlay" hidden>
+  <div class="glass panel" role="dialog" aria-modal="true">
+    <button class="close" id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+    <div class="stage">
+      <div class="tabs">
+        <button class="tab active" data-view="3d"><svg class="ico sm"><use href="#i-cube"/></svg>3D</button>
+        <button class="tab" data-view="img"><svg class="ico sm"><use href="#i-user"/></svg>Render</button>
+      </div>
+      <div id="viewer"></div>
+      <img id="render" alt="Avatar render" hidden>
+      <p class="hint" id="hint">Drag to rotate, scroll to zoom</p>
+    </div>
+    <div class="info" id="info"></div>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
 </body>
 </html>
