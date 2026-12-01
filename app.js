@@ -1,4 +1,4 @@
-import { mountViewer } from "./viewer.js?v=3";
+import { mountViewer } from "./viewer.js?v=4";
 
 // roproxy mirrors Roblox's public web APIs with CORS enabled for static pages.
 const API = (s) => `https://${s}.roproxy.com`;
@@ -7,7 +7,16 @@ const form = $("form"), q = $("q"), statusEl = $("status"), results = $("results
 const overlay = $("overlay"), info = $("info"), renderImg = $("render"), viewerEl = $("viewer");
 let viewer = null;
 
-const j = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(r.status === 429 ? "Rate limited. Try again shortly." : `Request failed (${r.status})`); return r.json(); };
+const cache = new Map();
+const j = async (url, tries = 4) => {
+  if (cache.has(url)) return cache.get(url);
+  for (let i = 0; i < tries; i++) {
+    const r = await fetch(url);
+    if (r.status === 429 && i < tries - 1) { await new Promise((s) => setTimeout(s, 700 * (i + 1) + Math.random() * 400)); continue; }
+    if (!r.ok) throw new Error(r.status === 429 ? "Rate limited. Try again shortly." : `Request failed (${r.status})`);
+    const d = await r.json(); cache.set(url, d); return d;
+  }
+};
 const setStatus = (m, e) => { statusEl.textContent = m; statusEl.className = e ? "err" : ""; };
 const IMG = { friends: "friends", heart: "followers", follow: "following", cal: "calendar", id: "id", cube: "cube", user: "user" };
 const icon = (n, c = "ico") => IMG[n] ? `<img class="${c}" src="icons/${IMG[n]}.png" alt="">` : `<svg class="${c}"><use href="#i-${n}"/></svg>`;
