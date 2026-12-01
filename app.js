@@ -1,4 +1,4 @@
-import { mountViewer } from "./viewer.js";
+import { mountViewer } from "./viewer.js?v=3";
 
 // roproxy mirrors Roblox's public web APIs with CORS enabled for static pages.
 const API = (s) => `https://${s}.roproxy.com`;
@@ -9,7 +9,8 @@ let viewer = null;
 
 const j = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(r.status === 429 ? "Rate limited. Try again shortly." : `Request failed (${r.status})`); return r.json(); };
 const setStatus = (m, e) => { statusEl.textContent = m; statusEl.className = e ? "err" : ""; };
-const icon = (n, c = "ico") => `<svg class="${c}"><use href="#i-${n}"/></svg>`;
+const IMG = { friends: "friends", heart: "followers", follow: "following", cal: "calendar", id: "id", cube: "cube", user: "user" };
+const icon = (n, c = "ico") => IMG[n] ? `<img class="${c}" src="icons/${IMG[n]}.png" alt="">` : `<svg class="${c}"><use href="#i-${n}"/></svg>`;
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const fmt = (n) => n == null ? "-" : n >= 1e6 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : n >= 1e3 ? (n / 1e3).toFixed(1).replace(/\.0$/, "") + "K" : String(n);
 

@@ -10,8 +10,8 @@ body{font-family:Inter,"SF Pro Display",system-ui,-apple-system,"Segoe UI",sans-
 @keyframes float{50%{transform:translate(40px,-50px) scale(1.1)}}
 .glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(24px) saturate(160%);-webkit-backdrop-filter:blur(24px) saturate(160%);box-shadow:0 20px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22)}
 main{max-width:980px;margin:0 auto;padding:12vh 20px 60px}
-.ico{width:34px;height:34px;flex:none}.ico.sm{width:20px;height:20px}
-.search{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:22px;max-width:620px;margin:0 auto}
+.ico{width:34px;height:34px;flex:none;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))}.ico.sm{width:20px;height:20px}
+.search .ico{width:38px;height:38px}.search{display:flex;align-items:center;gap:12px;padding:10px 10px 10px 18px;border-radius:22px;max-width:620px;margin:0 auto}
 .search input{flex:1;background:none;border:0;outline:0;color:var(--txt);font-size:1.05rem;padding:10px 0;min-width:0}
 .search input::placeholder{color:var(--mut)}
 .search:focus-within{border-color:rgba(140,160,255,.6);box-shadow:0 20px 50px rgba(0,0,0,.35),0 0 0 4px rgba(110,130,255,.15),inset 0 1px 0 rgba(255,255,255,.22)}
@@ -48,11 +48,11 @@ button{font:inherit;cursor:pointer;color:var(--txt)}
 .handle{color:var(--mut);margin:2px 0 0}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .stat{padding:12px 6px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);text-align:center}
-.stat .ico{width:30px;height:30px;margin:0 auto 4px;display:block}
+.stat .ico{width:40px;height:40px;margin:0 auto 4px;display:block}
 .stat b{display:block;font-size:1.05rem}.stat span{font-size:.72rem;color:var(--mut)}
 .rows{display:flex;flex-direction:column;gap:8px}
 .row{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);font-size:.92rem}
-.row .ico{width:26px;height:26px}.row em{font-style:normal;color:var(--mut);margin-right:auto}
+.row .ico{width:30px;height:30px}.row em{font-style:normal;color:var(--mut);margin-right:auto}
 .row button{border:0;background:rgba(255,255,255,.1);padding:4px 10px;border-radius:8px;font-size:.75rem}
 h4{margin:0 0 8px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:600}
 .about{margin:0;color:#d5daea;line-height:1.5;font-size:.92rem;white-space:pre-wrap;word-break:break-word;max-height:110px;overflow:auto}
